@@ -2,6 +2,7 @@
 <html lang="sw">
 <head>
 <meta charset="utf-8">
+<script>window.addEventListener("error",function(e){var b=document.createElement("div");b.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99;background:#C2342F;color:#fff;padding:10px 14px;font:13px/1.4 sans-serif";b.textContent="Hitilafu: "+(e.message||"?")+" (mstari "+(e.lineno||"?")+")";(document.body||document.documentElement).appendChild(b)});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mr Lucky Bundle - Cashbook</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
@@ -62,7 +63,7 @@ h2{font-size:16px;margin:24px 0 8px;font-weight:800}
 </head>
 <body>
 <div class="wrap">
-<header><h1>Mr Lucky Bundle</h1><p>Cashbook ya bando za Halotel</p></header>
+<header><h1>Mr Lucky Bundle</h1><p>Cashbook ya bando za Halotel - v3</p></header>
 
 <section class="hero">
   <div class="lab">Faida halisi (mauzo - COGS)</div>
@@ -282,4 +283,30 @@ $("save").onclick=function(){
 /* ---- backup actions / reset ---- */
 $("dl").onclick=function(){
   var name="mr-lucky-backup-"+new Date().toISOString().slice(0,10)+".json";
-  if(!window.claude||!claude.use){try{var bl=new Blob([JSON.stringify(data)],{type:"application/json"}),a=docum
+  if(!window.claude||!claude.use){try{var bl=new Blob([JSON.stringify(data)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Faili limepakuliwa")}catch(e){toast("Imeshindwa kupakua")}return}
+  claude.use("downloads").then(function(d){if(!d){toast("Kupakua hakupatikani hapa");return}
+    return d.save({filename:name,data:JSON.stringify(data)}).then(function(){toast("Faili limepakuliwa")})}).catch(function(){toast("Imeshindwa kupakua")});
+};
+$("sh").onclick=function(){
+  var name="mr-lucky-backup-"+new Date().toISOString().slice(0,10)+".json";
+  try{var file=new File([JSON.stringify(data)],name,{type:"text/plain"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"Backup ya Mr Lucky"}).catch(function(){});return}}catch(e){}
+  $("dl").click();
+};
+$("up").onchange=function(){
+  var f=this.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var d=JSON.parse(r.result);if(!valid(d))throw 1;data={ts:0,lines:d.lines,tx:d.tx};save();render();toast("Data imerejeshwa")}catch(e){toast("Faili si sahihi")}};
+  r.readAsText(f);this.value="";
+};
+var rs=false;
+$("reset").onclick=function(){
+  var b=$("reset");
+  if(!rs){rs=true;b.textContent="Bonyeza tena kufuta kila kitu";setTimeout(function(){rs=false;b.textContent="Futa data zote"},3000);return}
+  data={ts:0,lines:[],tx:[]};save();render();rs=false;b.textContent="Futa data zote";toast("Data yote imefutwa");
+};
+setCloud("wait");setMode("b");render();
+setTimeout(initCloud,0);
+})();
+</script>
+</body>
+</html>
