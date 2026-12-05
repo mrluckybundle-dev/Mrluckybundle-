@@ -6,9 +6,9 @@
 <title>Mr Lucky Bundle - Cashbook</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
 <style>
-:root{--bg:#F4F5F7;--card:#fff;--ink:#17181C;--mute:#6B6F7A;--line:#E3E5EA;--or:#F26B1D;--gr:#15803D;--grbg:#E3F5EA;--rd:#C2342F;--rdbg:#FBE9E8;--bl:#2563EB;--blbg:#E4ECFD;--orbg:#FDEBDD;--pu:#7C3AED;--pubg:#EDE5FD;--hdr:#17181C;--on:#fff;
+:root{--bg:#F4F5F7;--card:#fff;--ink:#17181C;--mute:#6B6F7A;--line:#E3E5EA;--or:#F26B1D;--gr:#15803D;--grbg:#E3F5EA;--rd:#C2342F;--rdbg:#FBE9E8;--bl:#2563EB;--blbg:#E4ECFD;--orbg:#FDEBDD;--pu:#7C3AED;--pubg:#EDE5FD;--am:#D97706;--hdr:#17181C;--on:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101114;--card:#1B1D22;--ink:#F2F3F5;--mute:#9AA0AB;--line:#2C2F36;--gr:#4ADE80;--grbg:#12301E;--rd:#F87171;--rdbg:#3A1816;--bl:#7AA7FF;--blbg:#16254A;--orbg:#3B2412;--pu:#B79CFF;--pubg:#2A1F4A;--hdr:#000;--on:#0B0C0F;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101114;--card:#1B1D22;--ink:#F2F3F5;--mute:#9AA0AB;--line:#2C2F36;--gr:#4ADE80;--grbg:#12301E;--rd:#F87171;--rdbg:#3A1816;--bl:#7AA7FF;--blbg:#16254A;--orbg:#3B2412;--pu:#B79CFF;--pubg:#2A1F4A;--am:#FBBF24;--hdr:#000;--on:#0B0C0F;color-scheme:dark}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.4}
@@ -27,7 +27,7 @@ header p{margin:2px 0 0;font-size:13px;color:#C9CCD3}
 .tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:13px 6px;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
 .tab.on{color:var(--on)}
 .tab.b.on{background:var(--rd);border-color:var(--rd)}.tab.s.on{background:var(--gr);border-color:var(--gr)}
-.tab.p{grid-column:1/-1}.tab.p.on{background:var(--pu);border-color:var(--pu)}.m-p .save{background:var(--pu)}.tag.p{background:var(--pubg);color:var(--pu)}.tab.i.on{background:var(--bl);border-color:var(--bl)}.tab.o.on{background:var(--or);border-color:var(--or);color:#fff}
+.tab.k.on{background:var(--am);border-color:var(--am)}.m-k .save{background:var(--am)}.tag.k{background:var(--orbg);color:var(--am)}.tag.l{background:var(--grbg);color:var(--gr)}.mini.w{grid-column:1/-1}.tab.p.on{background:var(--pu);border-color:var(--pu)}.m-p .save{background:var(--pu)}.tag.p{background:var(--pubg);color:var(--pu)}.tab.i.on{background:var(--bl);border-color:var(--bl)}.tab.o.on{background:var(--or);border-color:var(--or);color:#fff}
 .form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
 label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
 .form>label:first-child{margin-top:0}
@@ -76,6 +76,7 @@ h2{font-size:16px;margin:24px 0 8px;font-weight:800}
     <div class="mini"><span class="lab">MB zilizobaki</span><b id="stock">0</b></div>
     <div class="mini"><span class="lab">Faida uliyotoa</span><b id="pwd">0</b></div>
     <div class="mini"><span class="lab">Faida iliyobaki (haijatolewa)</span><b id="pleft">0</b></div>
+    <div class="mini w"><span class="lab">Madeni - pesa wanazokudai wateja</span><b id="debt">0</b></div>
   </div>
 </section>
 
@@ -85,6 +86,7 @@ h2{font-size:16px;margin:24px 0 8px;font-weight:800}
   <button class="tab i" data-m="i" type="button">Weka mtaji</button>
   <button class="tab o" data-m="o" type="button">Toa mtaji</button>
   <button class="tab p" data-m="p" type="button">Toa faida</button>
+  <button class="tab k" data-m="k" type="button">Mkopo</button>
 </div>
 
 <section class="form m-b" id="form">
@@ -102,11 +104,14 @@ h2{font-size:16px;margin:24px 0 8px;font-weight:800}
   </div>
   <label for="tsh">Shilingi (TSh)</label>
   <input id="tsh" type="number" inputmode="decimal" min="0" placeholder="mfano 10000">
-  <label for="note">Maelezo au jina la mteja (si lazima)</label>
+  <label for="note" id="noteL">Maelezo au jina la mteja (si lazima)</label>
   <input id="note" type="text" placeholder="mfano Juma">
   <div class="hint" id="hint"></div>
   <button class="save" id="save" type="button">Hifadhi ununuzi</button>
 </section>
+
+<h2>Madeni (wanaokudai)</h2>
+<div id="debts"></div>
 
 <h2>Salio la MB kwa kila line</h2>
 <div id="lines"></div>
@@ -117,10 +122,11 @@ h2{font-size:16px;margin:24px 0 8px;font-weight:800}
 <h2>Backup</h2>
 <div class="card">
   <div id="cloud" style="font-weight:700">Inaunganisha backup...</div>
-  <div class="hint">Data huhifadhiwa kwenye akaunti yako ya Claude. Ukiingia na akaunti hiyo kwenye simu nyingine, data yako itakuwepo.</div>
+  <div class="hint">Data iko kwenye simu hii tu. Ukitaka kubadilisha simu: bonyeza Tuma backup, ipokee kwenye simu mpya (mfano WhatsApp), fungua app kisha bonyeza Rejesha kutoka faili.</div>
+  <button class="btn" id="sh" type="button">Tuma backup (WhatsApp, n.k.)</button>
   <button class="btn" id="dl" type="button">Pakua faili la backup</button>
   <label class="btn" for="up" style="margin-bottom:0">Rejesha kutoka faili</label>
-  <input id="up" type="file" accept=".json,application/json" hidden>
+  <input id="up" type="file" hidden>
 </div>
 <div style="text-align:center;margin-top:14px"><button class="link" id="reset" type="button">Futa data zote</button></div>
 </div>
@@ -129,8 +135,8 @@ h2{font-size:16px;margin:24px 0 8px;font-weight:800}
 <script>
 (function(){
 var KEY="mrlucky-cashbook-v2",mode="b",data={ts:0,lines:[],tx:[]},$=function(i){return document.getElementById(i)};
-var BK={siku:"Siku",wiki:"Wiki",mwezi:"Mwezi"},TAG={b:"Nimenunua",s:"Nimeuza",i:"Mtaji umeingia",o:"Mtaji umetoka",p:"Faida imetolewa"};
-var HINTS={b:"Hifadhi ununuzi",s:"Hifadhi mauzo",i:"Hifadhi mtaji",o:"Hifadhi uliotoa",p:"Hifadhi faida uliyotoa"};
+var BK={siku:"Siku",wiki:"Wiki",mwezi:"Mwezi"},TAG={b:"Nimenunua",s:"Nimeuza",i:"Mtaji umeingia",o:"Mtaji umetoka",p:"Faida imetolewa",k:"Mkopo",l:"Amelipa deni"};
+var HINTS={b:"Hifadhi ununuzi",s:"Hifadhi mauzo",i:"Hifadhi mtaji",o:"Hifadhi uliotoa",p:"Hifadhi faida uliyotoa",k:"Hifadhi mkopo"};
 function valid(d){return d&&Array.isArray(d.tx)&&Array.isArray(d.lines)}
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(valid(p))data=p}}catch(e){}
 function n(x){return Math.round(x).toLocaleString("en-US")}
@@ -165,11 +171,11 @@ function initCloud(){
 
 /* ---- stats ---- */
 function stats(){
-  var bk={},S={inc:0,buy:0,cin:0,cout:0,cogs:0,pwd:0,bkt:bk};
+  var bk={},S={inc:0,buy:0,cin:0,cout:0,cogs:0,pwd:0,credit:0,paid:0,bkt:bk};
   data.tx.forEach(function(r){
-    if(r.t==="i")S.cin+=r.tsh;else if(r.t==="o")S.cout+=r.tsh;else if(r.t==="p")S.pwd+=r.tsh;
+    if(r.t==="i")S.cin+=r.tsh;else if(r.t==="o")S.cout+=r.tsh;else if(r.t==="p")S.pwd+=r.tsh;else if(r.t==="l")S.paid+=r.tsh;
     else{var k=r.line+"|"+r.bk,o=bk[k]||(bk[k]={bMB:0,bT:0,sMB:0});
-      if(r.t==="b"){o.bMB+=r.mb;o.bT+=r.tsh;S.buy+=r.tsh}else{o.sMB+=r.mb;S.inc+=r.tsh}}
+      if(r.t==="b"){o.bMB+=r.mb;o.bT+=r.tsh;S.buy+=r.tsh}else{o.sMB+=r.mb;S.inc+=r.tsh;if(r.t==="k")S.credit+=r.tsh}}
   });
   for(var k in bk){var o=bk[k];if(o.bMB>0)S.cogs+=o.sMB*o.bT/o.bMB}
   S.left=function(line,b){var o=bk[line+"|"+b];return o?o.bMB-o.sMB:0};
@@ -181,10 +187,23 @@ function render(){
   var S=stats(),pr=S.inc-S.cogs,p=$("profit");
   p.textContent="TSh "+n(pr);p.className="big "+(pr>0?"pos":pr<0?"neg":"");
   $("income").textContent=n(S.inc);$("cogs").textContent=n(S.cogs);$("buy").textContent=n(S.buy);
-  $("cap").textContent=n(S.cin-S.cout);$("pwd").textContent=n(S.pwd);var pl=$("pleft");pl.textContent=n(pr-S.pwd);pl.className=pr-S.pwd<0?"neg":"";
-  var cash=S.cin-S.cout+S.inc-S.buy-S.pwd,c=$("cash");c.textContent=n(cash);c.className=cash<0?"neg":"";
+  $("cap").textContent=n(S.cin-S.cout);$("pwd").textContent=n(S.pwd);$("debt").textContent=n(S.credit-S.paid);var pl=$("pleft");pl.textContent=n(pr-S.pwd);pl.className=pr-S.pwd<0?"neg":"";
+  var cash=S.cin-S.cout+S.inc-S.credit+S.paid-S.buy-S.pwd,c=$("cash");c.textContent=n(cash);c.className=cash<0?"neg":"";
   var tot=0;data.lines.forEach(function(l){for(var b in BK)tot+=S.left(l,b)});$("stock").textContent=mb(tot);
-  renderLines(S);renderList();fillLines();hint();
+  renderLines(S);renderDebts();renderList();fillLines();hint();
+}
+function debtors(){var m={};data.tx.forEach(function(r){if(r.t!=="k"&&r.t!=="l")return;var k=(r.note||"").toLowerCase(),o=m[k]||(m[k]={name:r.note||"(bila jina)",owed:0});o.owed+=r.t==="k"?r.tsh:-r.tsh});return Object.keys(m).map(function(k){return m[k]}).filter(function(o){return o.owed>0.5})}
+function renderDebts(){
+  var box=$("debts");box.innerHTML="";var L=debtors();
+  if(!L.length){box.appendChild(el("div","empty","Hakuna anayekudai. Ukiuza kwa mkopo, bonyeza Mkopo."));return}
+  L.forEach(function(o){
+    var c=el("div","card"),h=el("div","ln");h.appendChild(el("span",null,o.name));h.appendChild(el("span","neg","TSh "+n(o.owed)));c.appendChild(h);
+    var row=el("div","row");row.style.cssText="grid-template-columns:1fr 120px;margin-top:10px";
+    var inp=el("input");inp.type="number";inp.inputMode="decimal";inp.value=Math.round(o.owed);
+    var b=el("button","save","Amelipa");b.type="button";b.style.cssText="margin-top:0;padding:12px;font-size:15px;background:var(--gr);color:var(--on)";
+    b.onclick=function(){var v=parseFloat(inp.value);if(!(v>0)){toast("Andika kiasi");return}if(v>o.owed+0.5){toast("Deni ni TSh "+n(o.owed));return}
+      data.tx.push({id:Date.now()+Math.random(),t:"l",line:"",bk:"",mb:0,tsh:v,note:o.name,d:new Date().toISOString()});save();render();toast("Malipo yamehifadhiwa")};
+    row.appendChild(inp);row.appendChild(b);c.appendChild(row);box.appendChild(c)});
 }
 function renderLines(S){
   var box=$("lines");box.innerHTML="";
@@ -203,7 +222,7 @@ function renderList(){
   var box=$("list");box.innerHTML="";
   if(!data.tx.length){box.appendChild(el("div","empty","Bado hujaandika kitu. Jaza fomu hapo juu kisha bonyeza Hifadhi."));return}
   data.tx.slice().reverse().forEach(function(r){
-    var d=el("div","item"),mid=el("div","mid"),cap=r.t==="i"||r.t==="o"||r.t==="p";
+    var d=el("div","item"),mid=el("div","mid"),cap=r.t==="i"||r.t==="o"||r.t==="p"||r.t==="l";
     d.appendChild(el("span","tag "+r.t,TAG[r.t]));
     mid.appendChild(el("b",null,cap?"TSh "+n(r.tsh):mb(r.mb)+" = TSh "+n(r.tsh)));
     var dt=new Date(r.d);
@@ -229,7 +248,7 @@ function hint(){
   if(mode==="i"||mode==="o")return;
   var a=parseFloat($("amt").value)*parseFloat($("unit").value),t=parseFloat($("tsh").value),l=$("line").value,txt="";
   if(a>0&&t>=0)txt="Bei: TSh "+(Math.round(t/a*100)/100)+" kwa MB 1. ";
-  if(l!=="__new"){var left=stats().left(l,$("bk").value);txt+="Salio sasa: "+mb(left);if(mode==="s"&&a>left)h.style.color="var(--rd)"}
+  if(l!=="__new"){var left=stats().left(l,$("bk").value);txt+="Salio sasa: "+mb(left);if((mode==="s"||mode==="k")&&a>left)h.style.color="var(--rd)"}
   h.textContent=txt;
 }
 
@@ -237,7 +256,7 @@ function hint(){
 function setMode(m){
   mode=m;$("form").className="form m-"+m;
   document.querySelectorAll(".tab").forEach(function(t){t.className="tab "+t.dataset.m+(t.dataset.m===m?" on":"")});
-  $("bundleBox").hidden=(m==="i"||m==="o"||m==="p");$("save").textContent=HINTS[m];hint();
+  $("bundleBox").hidden=(m==="i"||m==="o"||m==="p");$("save").textContent=HINTS[m];$("noteL").textContent=m==="k"?"Jina la mteja (lazima)":"Maelezo au jina la mteja (si lazima)";hint();
 }
 document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){setMode(t.dataset.m)}});
 ["amt","tsh","unit","bk"].forEach(function(i){$(i).addEventListener("input",hint)});
@@ -251,8 +270,9 @@ $("save").onclick=function(){
     if(!(a>0)){toast("Andika kiasi cha bando");$("amt").focus();return}
   }
   if(!(t>=0)||isNaN(t)){toast("Andika shilingi");$("tsh").focus();return}
-  if(mode==="s"){var left=stats().left(line,bk);if(a>left){toast("Salio halitoshi ("+mb(left)+"). Andika ununuzi kwanza.");return}}
+  if(mode==="s"||mode==="k"){var left=stats().left(line,bk);if(a>left){toast("Salio halitoshi ("+mb(left)+"). Andika ununuzi kwanza.");return}}
   if(mode==="p"){var S1=stats(),pl1=S1.inc-S1.cogs-S1.pwd;if(t>pl1){toast("Faida iliyobaki ni TSh "+n(pl1));return}}
+  if(mode==="k"&&!$("note").value.trim()){toast("Andika jina la mteja");$("note").focus();return}
   if(!cap&&data.lines.indexOf(line)<0)data.lines.push(line);
   data.tx.push({id:Date.now()+Math.random(),t:mode,line:line,bk:bk,mb:a,tsh:t,note:$("note").value.trim(),d:new Date().toISOString()});
   $("amt").value="";$("tsh").value="";$("note").value="";$("newLine").value="";
@@ -262,24 +282,4 @@ $("save").onclick=function(){
 /* ---- backup actions / reset ---- */
 $("dl").onclick=function(){
   var name="mr-lucky-backup-"+new Date().toISOString().slice(0,10)+".json";
-  if(!window.claude||!claude.use){try{var bl=new Blob([JSON.stringify(data)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Faili limepakuliwa")}catch(e){toast("Imeshindwa kupakua")}return}
-  claude.use("downloads").then(function(d){if(!d){toast("Kupakua hakupatikani hapa");return}
-    return d.save({filename:name,data:JSON.stringify(data)}).then(function(){toast("Faili limepakuliwa")})}).catch(function(){toast("Imeshindwa kupakua")});
-};
-$("up").onchange=function(){
-  var f=this.files[0];if(!f)return;var r=new FileReader();
-  r.onload=function(){try{var d=JSON.parse(r.result);if(!valid(d))throw 1;data={ts:0,lines:d.lines,tx:d.tx};save();render();toast("Data imerejeshwa")}catch(e){toast("Faili si sahihi")}};
-  r.readAsText(f);this.value="";
-};
-var rs=false;
-$("reset").onclick=function(){
-  var b=$("reset");
-  if(!rs){rs=true;b.textContent="Bonyeza tena kufuta kila kitu";setTimeout(function(){rs=false;b.textContent="Futa data zote"},3000);return}
-  data={ts:0,lines:[],tx:[]};save();render();rs=false;b.textContent="Futa data zote";toast("Data yote imefutwa");
-};
-setCloud("wait");setMode("b");render();
-setTimeout(initCloud,0);
-})();
-</script>
-</body>
-</html>
+  if(!window.claude||!claude.use){try{var bl=new Blob([JSON.stringify(data)],{type:"application/json"}),a=docum
