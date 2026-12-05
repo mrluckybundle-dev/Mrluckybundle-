@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mr Lucky Bundle - Cashbook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#F4F5F7;--card:#fff;--ink:#17181C;--mute:#6B6F7A;--line:#E3E5EA;--or:#F26B1D;--gr:#15803D;--grbg:#E3F5EA;--rd:#C2342F;--rdbg:#FBE9E8;--bl:#2563EB;--blbg:#E4ECFD;--orbg:#FDEBDD;--pu:#7C3AED;--pubg:#EDE5FD;--hdr:#17181C;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101114;--card:#1B1D22;--ink:#F2F3F5;--mute:#9AA0AB;--line:#2C2F36;--gr:#4ADE80;--grbg:#12301E;--rd:#F87171;--rdbg:#3A1816;--bl:#7AA7FF;--blbg:#16254A;--orbg:#3B2412;--pu:#B79CFF;--pubg:#2A1F4A;--hdr:#000;--on:#0B0C0F;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.4}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px 40px}
+header{background:var(--hdr);color:#fff;margin:0 -14px;padding:18px 18px 74px}
+header h1{margin:0;font-size:20px;font-weight:800}
+header p{margin:2px 0 0;font-size:13px;color:#C9CCD3}
+.hero{background:var(--card);border-radius:18px;margin-top:-56px;padding:16px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.lab{font-size:12px;color:var(--mute);font-weight:500}
+.big{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.pos{color:var(--gr)}.neg{color:var(--rd)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mini{background:var(--bg);border-radius:12px;padding:10px 12px}
+.mini b{display:block;font-size:17px;font-weight:800}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 10px}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:13px 6px;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
+.tab.on{color:var(--on)}
+.tab.b.on{background:var(--rd);border-color:var(--rd)}.tab.s.on{background:var(--gr);border-color:var(--gr)}
+.tab.p{grid-column:1/-1}.tab.p.on{background:var(--pu);border-color:var(--pu)}.m-p .save{background:var(--pu)}.tag.p{background:var(--pubg);color:var(--pu)}.tab.i.on{background:var(--bl);border-color:var(--bl)}.tab.o.on{background:var(--or);border-color:var(--or);color:#fff}
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+.form>label:first-child{margin-top:0}
+input,select{width:100%;font:inherit;font-size:17px;font-weight:700;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--or);border-color:var(--or)}
+.row{display:grid;grid-template-columns:1fr 92px;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{font-size:13px;color:var(--mute);margin-top:8px;min-height:18px}
+.save{width:100%;margin-top:12px;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:17px;font-family:inherit;color:var(--on);background:var(--rd);cursor:pointer}
+.save:active{transform:scale(.98)}
+.m-s .save{background:var(--gr)}.m-i .save{background:var(--bl)}.m-o .save{background:var(--or);color:#fff}
+h2{font-size:16px;margin:24px 0 8px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.ln{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.bk{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.bk:first-of-type{margin-top:8px}
+.bk span:first-child{color:var(--mute);font-weight:500}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.tag{font-size:12px;font-weight:800;border-radius:8px;padding:4px 8px;white-space:nowrap}
+.tag.b{background:var(--rdbg);color:var(--rd)}.tag.s{background:var(--grbg);color:var(--gr)}.tag.i{background:var(--blbg);color:var(--bl)}.tag.o{background:var(--orbg);color:var(--or)}
+.mid{flex:1;min-width:0}.mid b{font-size:15px}
+.mid small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.del{border:0;background:none;color:var(--mute);font-size:18px;padding:6px 8px;cursor:pointer;font-family:inherit}
+.del.sure{background:var(--rd);color:var(--on);border-radius:8px;font-size:13px;font-weight:800}
+.empty{text-align:center;color:var(--mute);padding:20px 10px;border:1.5px dashed var(--line);border-radius:14px}
+.btn{display:block;width:100%;text-align:center;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;font-weight:700;font-size:15px;font-family:inherit;margin-top:8px;cursor:pointer}
+.link{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Mr Lucky Bundle</h1><p>Cashbook ya bando za Halotel</p></header>
+
+<section class="hero">
+  <div class="lab">Faida halisi (mauzo - COGS)</div>
+  <div class="big" id="profit">TSh 0</div>
+  <div class="grid">
+    <div class="mini"><span class="lab">Total income (mauzo)</span><b id="income">0</b></div>
+    <div class="mini"><span class="lab">COGS (gharama ya MB zilizouzwa)</span><b id="cogs">0</b></div>
+    <div class="mini"><span class="lab">Mtaji</span><b id="cap">0</b></div>
+    <div class="mini"><span class="lab">Pesa taslimu mkononi</span><b id="cash">0</b></div>
+    <div class="mini"><span class="lab">Jumla ya manunuzi</span><b id="buy">0</b></div>
+    <div class="mini"><span class="lab">MB zilizobaki</span><b id="stock">0</b></div>
+    <div class="mini"><span class="lab">Faida uliyotoa</span><b id="pwd">0</b></div>
+    <div class="mini"><span class="lab">Faida iliyobaki (haijatolewa)</span><b id="pleft">0</b></div>
+  </div>
+</section>
+
+<div class="tabs">
+  <button class="tab b on" data-m="b" type="button">Nimenunua</button>
+  <button class="tab s" data-m="s" type="button">Nimeuza</button>
+  <button class="tab i" data-m="i" type="button">Weka mtaji</button>
+  <button class="tab o" data-m="o" type="button">Toa mtaji</button>
+  <button class="tab p" data-m="p" type="button">Toa faida</button>
+</div>
+
+<section class="form m-b" id="form">
+  <div id="bundleBox">
+    <label for="line">Line</label>
+    <select id="line"></select>
+    <input id="newLine" type="text" placeholder="Jina la line mpya, mfano Halotel 0621" hidden style="margin-top:8px">
+    <label for="bk">Kifurushi</label>
+    <select id="bk"><option value="siku">Siku</option><option value="wiki">Wiki</option><option value="mwezi">Mwezi</option></select>
+    <label for="amt">Kiasi cha bando</label>
+    <div class="row">
+      <input id="amt" type="number" inputmode="decimal" min="0" placeholder="mfano 5000">
+      <select id="unit" aria-label="Kipimo"><option value="1">MB</option><option value="1024">GB</option></select>
+    </div>
+  </div>
+  <label for="tsh">Shilingi (TSh)</label>
+  <input id="tsh" type="number" inputmode="decimal" min="0" placeholder="mfano 10000">
+  <label for="note">Maelezo au jina la mteja (si lazima)</label>
+  <input id="note" type="text" placeholder="mfano Juma">
+  <div class="hint" id="hint"></div>
+  <button class="save" id="save" type="button">Hifadhi ununuzi</button>
+</section>
+
+<h2>Salio la MB kwa kila line</h2>
+<div id="lines"></div>
+
+<h2>Historia</h2>
+<div id="list"></div>
+
+<h2>Backup</h2>
+<div class="card">
+  <div id="cloud" style="font-weight:700">Inaunganisha backup...</div>
+  <div class="hint">Data huhifadhiwa kwenye akaunti yako ya Claude. Ukiingia na akaunti hiyo kwenye simu nyingine, data yako itakuwepo.</div>
+  <button class="btn" id="dl" type="button">Pakua faili la backup</button>
+  <label class="btn" for="up" style="margin-bottom:0">Rejesha kutoka faili</label>
+  <input id="up" type="file" accept=".json,application/json" hidden>
+</div>
+<div style="text-align:center;margin-top:14px"><button class="link" id="reset" type="button">Futa data zote</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var KEY="mrlucky-cashbook-v2",mode="b",data={ts:0,lines:[],tx:[]},$=function(i){return document.getElementById(i)};
+var BK={siku:"Siku",wiki:"Wiki",mwezi:"Mwezi"},TAG={b:"Nimenunua",s:"Nimeuza",i:"Mtaji umeingia",o:"Mtaji umetoka",p:"Faida imetolewa"};
+var HINTS={b:"Hifadhi ununuzi",s:"Hifadhi mauzo",i:"Hifadhi mtaji",o:"Hifadhi uliotoa",p:"Hifadhi faida uliyotoa"};
+function valid(d){return d&&Array.isArray(d.tx)&&Array.isArray(d.lines)}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(valid(p))data=p}}catch(e){}
+function n(x){return Math.round(x).toLocaleString("en-US")}
+function mb(x){var a=Math.abs(x),s=x<0?"-":"";return a>=1024?s+(Math.round(a/1024*100)/100).toLocaleString("en-US")+" GB":s+n(a)+" MB"}
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("show")},2200)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+/* ---- backup ---- */
+var ref=null,pushT=null;
+function setCloud(s){var c=$("cloud");
+  c.textContent=s==="ok"?"Backup imehifadhiwa kwenye akaunti yako \u2713":s==="err"?"Backup imeshindwa. Itajaribu tena ukibadilisha kitu.":s==="wait"?"Inaunganisha backup...":"Data iko kwenye simu hii tu. Tumia Pakua faili la backup mara kwa mara.";
+  c.style.color=s==="ok"?"var(--gr)":s==="err"?"var(--rd)":"var(--ink)"}
+function save(){data.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}push()}
+function push(){if(!ref)return;clearTimeout(pushT);pushT=setTimeout(function(){
+  ref.set({json:JSON.stringify(data),ts:data.ts}).then(function(){setCloud("ok")},function(){setCloud("err")})},700)}
+function initCloud(){
+  if(!window.claude||!claude.use){setCloud("none");return}
+  Promise.all([claude.use("user"),claude.use("db")]).then(function(r){
+    if(!r[0]||!r[1]){setCloud("none");return null}
+    return r[0].id().then(function(uid){
+      if(!uid){setCloud("none");return}
+      ref=r[1].collection("data/users/"+uid).doc("cashbook");
+      return ref.get().then(function(s){
+        var c=s.exists?s.data():null,cd=null;
+        try{cd=c&&JSON.parse(c.json)}catch(e){}
+        if(valid(cd)&&(c.ts||0)>data.ts){data=cd;data.ts=c.ts;try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){};render();setCloud("ok")}
+        else if(data.ts||data.tx.length){push()}else setCloud("ok");
+      });
+    });
+  }).catch(function(){setCloud("err")});
+}
+
+/* ---- stats ---- */
+function stats(){
+  var bk={},S={inc:0,buy:0,cin:0,cout:0,cogs:0,pwd:0,bkt:bk};
+  data.tx.forEach(function(r){
+    if(r.t==="i")S.cin+=r.tsh;else if(r.t==="o")S.cout+=r.tsh;else if(r.t==="p")S.pwd+=r.tsh;
+    else{var k=r.line+"|"+r.bk,o=bk[k]||(bk[k]={bMB:0,bT:0,sMB:0});
+      if(r.t==="b"){o.bMB+=r.mb;o.bT+=r.tsh;S.buy+=r.tsh}else{o.sMB+=r.mb;S.inc+=r.tsh}}
+  });
+  for(var k in bk){var o=bk[k];if(o.bMB>0)S.cogs+=o.sMB*o.bT/o.bMB}
+  S.left=function(line,b){var o=bk[line+"|"+b];return o?o.bMB-o.sMB:0};
+  return S;
+}
+
+/* ---- render ---- */
+function render(){
+  var S=stats(),pr=S.inc-S.cogs,p=$("profit");
+  p.textContent="TSh "+n(pr);p.className="big "+(pr>0?"pos":pr<0?"neg":"");
+  $("income").textContent=n(S.inc);$("cogs").textContent=n(S.cogs);$("buy").textContent=n(S.buy);
+  $("cap").textContent=n(S.cin-S.cout);$("pwd").textContent=n(S.pwd);var pl=$("pleft");pl.textContent=n(pr-S.pwd);pl.className=pr-S.pwd<0?"neg":"";
+  var cash=S.cin-S.cout+S.inc-S.buy-S.pwd,c=$("cash");c.textContent=n(cash);c.className=cash<0?"neg":"";
+  var tot=0;data.lines.forEach(function(l){for(var b in BK)tot+=S.left(l,b)});$("stock").textContent=mb(tot);
+  renderLines(S);renderList();fillLines();hint();
+}
+function renderLines(S){
+  var box=$("lines");box.innerHTML="";
+  if(!data.lines.length){box.appendChild(el("div","empty","Bado huna line. Ongeza line yako ya kwanza kwenye fomu ya Nimenunua."));return}
+  data.lines.forEach(function(l){
+    var card=el("div","card"),sum=0,head=el("div","ln"),has=data.tx.some(function(r){return r.line===l});
+    head.appendChild(el("span",null,l));var tt=el("span");head.appendChild(tt);card.appendChild(head);
+    for(var b in BK){var v=S.left(l,b);sum+=v;var row=el("div","bk");row.appendChild(el("span",null,BK[b]));
+      var s=el("span",v<0?"neg":null,mb(v));s.style.fontWeight="800";row.appendChild(s);card.appendChild(row)}
+    tt.textContent=mb(sum);
+    if(!has){var d=el("button","link","Futa line hii");d.type="button";d.onclick=function(){data.lines=data.lines.filter(function(x){return x!==l});save();render();toast("Line imefutwa")};card.appendChild(d)}
+    box.appendChild(card);
+  });
+}
+function renderList(){
+  var box=$("list");box.innerHTML="";
+  if(!data.tx.length){box.appendChild(el("div","empty","Bado hujaandika kitu. Jaza fomu hapo juu kisha bonyeza Hifadhi."));return}
+  data.tx.slice().reverse().forEach(function(r){
+    var d=el("div","item"),mid=el("div","mid"),cap=r.t==="i"||r.t==="o"||r.t==="p";
+    d.appendChild(el("span","tag "+r.t,TAG[r.t]));
+    mid.appendChild(el("b",null,cap?"TSh "+n(r.tsh):mb(r.mb)+" = TSh "+n(r.tsh)));
+    var dt=new Date(r.d);
+    mid.appendChild(el("small",null,(cap?"":r.line+" / "+BK[r.bk]+" - ")+dt.toLocaleDateString("en-GB")+" "+dt.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+(r.note?" - "+r.note:"")));
+    var x=el("button","del","\u2715"),armed=false;x.type="button";x.setAttribute("aria-label","Futa");
+    x.onclick=function(){
+      if(!armed){armed=true;x.textContent="Futa?";x.className="del sure";setTimeout(function(){armed=false;x.textContent="\u2715";x.className="del"},2500);return}
+      data.tx=data.tx.filter(function(q){return q.id!==r.id});save();render();toast("Imefutwa, salio limerekebishwa");
+    };
+    d.appendChild(mid);d.appendChild(x);$("list").appendChild(d);
+  });
+}
+function fillLines(){
+  var s=$("line"),cur=s.value;s.innerHTML="";
+  data.lines.forEach(function(l){var o=el("option",null,l);o.value=l;s.appendChild(o)});
+  var o=el("option",null,"+ Line mpya");o.value="__new";s.appendChild(o);
+  if(cur&&(cur==="__new"||data.lines.indexOf(cur)>-1))s.value=cur;else if(data.lines.length)s.value=data.lines[0];else s.value="__new";
+  $("newLine").hidden=s.value!=="__new";
+}
+function hint(){
+  var h=$("hint");h.textContent="";h.style.color="";
+  if(mode==="p"){var S0=stats();h.textContent="Faida iliyobaki: TSh "+n(S0.inc-S0.cogs-S0.pwd);return}
+  if(mode==="i"||mode==="o")return;
+  var a=parseFloat($("amt").value)*parseFloat($("unit").value),t=parseFloat($("tsh").value),l=$("line").value,txt="";
+  if(a>0&&t>=0)txt="Bei: TSh "+(Math.round(t/a*100)/100)+" kwa MB 1. ";
+  if(l!=="__new"){var left=stats().left(l,$("bk").value);txt+="Salio sasa: "+mb(left);if(mode==="s"&&a>left)h.style.color="var(--rd)"}
+  h.textContent=txt;
+}
+
+/* ---- form ---- */
+function setMode(m){
+  mode=m;$("form").className="form m-"+m;
+  document.querySelectorAll(".tab").forEach(function(t){t.className="tab "+t.dataset.m+(t.dataset.m===m?" on":"")});
+  $("bundleBox").hidden=(m==="i"||m==="o"||m==="p");$("save").textContent=HINTS[m];hint();
+}
+document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){setMode(t.dataset.m)}});
+["amt","tsh","unit","bk"].forEach(function(i){$(i).addEventListener("input",hint)});
+$("line").onchange=function(){$("newLine").hidden=$("line").value!=="__new";hint()};
+$("save").onclick=function(){
+  var cap=mode==="i"||mode==="o"||mode==="p",t=parseFloat($("tsh").value),a=0,line="",bk=$("bk").value;
+  if(!cap){
+    line=$("line").value;
+    if(line==="__new"){line=$("newLine").value.trim();if(!line){toast("Andika jina la line");$("newLine").focus();return}}
+    a=parseFloat($("amt").value)*parseFloat($("unit").value);
+    if(!(a>0)){toast("Andika kiasi cha bando");$("amt").focus();return}
+  }
+  if(!(t>=0)||isNaN(t)){toast("Andika shilingi");$("tsh").focus();return}
+  if(mode==="s"){var left=stats().left(line,bk);if(a>left){toast("Salio halitoshi ("+mb(left)+"). Andika ununuzi kwanza.");return}}
+  if(mode==="p"){var S1=stats(),pl1=S1.inc-S1.cogs-S1.pwd;if(t>pl1){toast("Faida iliyobaki ni TSh "+n(pl1));return}}
+  if(!cap&&data.lines.indexOf(line)<0)data.lines.push(line);
+  data.tx.push({id:Date.now()+Math.random(),t:mode,line:line,bk:bk,mb:a,tsh:t,note:$("note").value.trim(),d:new Date().toISOString()});
+  $("amt").value="";$("tsh").value="";$("note").value="";$("newLine").value="";
+  save();render();$("line").value=line;hint();toast("Imehifadhiwa");
+};
+
+/* ---- backup actions / reset ---- */
+$("dl").onclick=function(){
+  var name="mr-lucky-backup-"+new Date().toISOString().slice(0,10)+".json";
+  if(!window.claude||!claude.use){try{var bl=new Blob([JSON.stringify(data)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Faili limepakuliwa")}catch(e){toast("Imeshindwa kupakua")}return}
+  claude.use("downloads").then(function(d){if(!d){toast("Kupakua hakupatikani hapa");return}
+    return d.save({filename:name,data:JSON.stringify(data)}).then(function(){toast("Faili limepakuliwa")})}).catch(function(){toast("Imeshindwa kupakua")});
+};
+$("up").onchange=function(){
+  var f=this.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var d=JSON.parse(r.result);if(!valid(d))throw 1;data={ts:0,lines:d.lines,tx:d.tx};save();render();toast("Data imerejeshwa")}catch(e){toast("Faili si sahihi")}};
+  r.readAsText(f);this.value="";
+};
+var rs=false;
+$("reset").onclick=function(){
+  var b=$("reset");
+  if(!rs){rs=true;b.textContent="Bonyeza tena kufuta kila kitu";setTimeout(function(){rs=false;b.textContent="Futa data zote"},3000);return}
+  data={ts:0,lines:[],tx:[]};save();render();rs=false;b.textContent="Futa data zote";toast("Data yote imefutwa");
+};
+setCloud("wait");setMode("b");render();
+setTimeout(initCloud,0);
+})();
+</script>
+</body>
+</html>
