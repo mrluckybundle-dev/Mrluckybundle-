@@ -287,7 +287,7 @@ function fix(d){if(!d.ibada||typeof d.ibada!=="object")d.ibada={d:"",done:[]};if
 function valid(d){if(d&&Array.isArray(d.tx)&&Array.isArray(d.lines)){fix(d);return true}return false}
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(valid(p))data=p}}catch(e){}
 function n(x){return Math.round(x).toLocaleString("en-US")}
-function mb(x){var a=Math.abs(x),s=x<0?"-":"";return a>=1024?s+(Math.round(a/1024*100)/100).toLocaleString("en-US")+" GB":s+n(a)+" MB"}
+function mb(x){var a=Math.abs(x),s=x<0?"-":"";return a>=1024?s+(Math.round(a/1024*100)/100).toLocaleString("en-US")+" GB ("+n(a)+" MB)":s+n(a)+" MB"}
 function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("show")},2200)}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 
